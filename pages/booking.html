@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore the steps for booking a Community Well-being Hub activity.">
+    <title>Book a place | Community Well-being Hub</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/booking.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <site-header></site-header>
+
+    <aside class="notice-bar">
+      <span>Need urgent help?</span>
+      <span><a href="tel:112">Call 112</a> for emergency services or <a href="contact.html#urgent-help">find local support</a>.</span>
+    </aside>
+
+    <main id="main">
+      <section class="page-intro container" aria-labelledby="page-title">
+        <p class="eyebrow">Take the next step</p>
+        <h1 id="page-title">Book a place</h1>
+        <p>Choose an activity or service and review the details for your next visit.</p>
+      </section>
+
+      <section class="booking-layout container" aria-label="Booking">
+        <ol class="booking-progress" aria-label="Booking steps">
+          <li data-booking-marker="1" aria-current="step"><span>1</span> Choose an activity or service</li>
+          <li data-booking-marker="2"><span>2</span> Your details</li>
+          <li data-booking-marker="3"><span>3</span> Review</li>
+        </ol>
+
+        <form class="booking-form" id="booking-form" action="booking.html" method="post" data-booking-form>
+          <fieldset data-booking-panel="1">
+            <legend tabindex="-1">Choose an activity or service</legend>
+            <div class="form-field">
+              <label for="event-choice">Activity or service</label>
+              <select id="event-choice" name="event-or-service" aria-describedby="event-choice-error" aria-invalid="false" required>
+                <option value="" selected disabled>Choose an activity or service</option>
+                <optgroup label="Activity">
+                  <option value="chair-yoga" data-weekday="2" data-time="10:00" data-location="Community Well-being Hub, Example Street 10, Wroclaw, Poland">Chair yoga · Tuesday · 10:00</option>
+                  <option value="healthy-eating-with-diabetes" data-weekday="2" data-time="11:00" data-location="Online, or Community Well-being Hub, Example Street 10, Wroclaw, Poland">Healthy eating with diabetes · Tuesday · 11:00</option>
+                  <option value="art-and-chat" data-weekday="2" data-time="18:00" data-location="Community Well-being Hub, Example Street 10, Wroclaw, Poland">Art and chat · Tuesday · 18:00</option>
+                  <option value="walking-group" data-weekday="4" data-time="11:00" data-location="Meet at Community Well-being Hub, Example Street 10, Wroclaw, Poland">Walking group · Thursday · 11:00</option>
+                  <option value="managing-anxiety" data-weekday="6" data-time="" data-location="Community Well-being Hub, Example Street 10, Wroclaw, Poland">Managing anxiety · Saturday · for ages 8–12 and a parent</option>
+                  </optgroup>
+                <optgroup label="Services">
+                  <option value="service-mental-health" data-booking-type="service" data-service-id="mental-health" data-location="To be arranged with the hub">Mental wellbeing groups</option>
+                  <option value="service-family-support" data-booking-type="service" data-service-id="family-support" data-location="To be arranged with the hub">Family support</option>
+                  <option value="service-physical-activity" data-booking-type="service" data-service-id="physical-activity" data-location="To be arranged with the hub">Gentle movement</option>
+                  <option value="service-nutrition" data-booking-type="service" data-service-id="nutrition" data-location="To be arranged with the hub">Food and nutrition</option>
+                  <option value="service-young-people" data-booking-type="service" data-service-id="young-people" data-location="To be arranged with the hub">Young people</option>
+                  <option value="service-older-people" data-booking-type="service" data-service-id="older-people" data-location="To be arranged with the hub">Older people's support</option>
+                  <option value="service-sleep-and-stress" data-booking-type="service" data-service-id="sleep-and-stress" data-location="To be arranged with the hub">Sleep and stress</option>
+                  <option value="service-smoking-support" data-booking-type="service" data-service-id="smoking-support" data-location="To be arranged with the hub">Smoking and habit support</option>
+                  <option value="service-one-to-one-counselling" data-booking-type="service" data-service-id="one-to-one-counselling" data-location="To be arranged with the hub">One-to-one counselling</option>
+                </optgroup>
+              </select>
+              <p class="field-error" id="event-choice-error" data-field-error="event-choice" aria-live="polite" aria-atomic="true" hidden></p>
+            </div>
+            <p class="booking-date" data-next-event-date aria-live="polite">Choose an activity or service to see booking details.</p>
+            <p class="form-note">Service dates and locations must be arranged with the hub.</p>
+            <button class="button" type="button" data-booking-next disabled>Continue</button>
+          </fieldset>
+
+          <fieldset data-booking-panel="2" hidden>
+            <legend tabindex="-1">Your details</legend>
+            <p>Enter the details you would like to use for this booking.</p>
+            <div class="form-field">
+              <label for="booking-name">Full name</label>
+              <input id="booking-name" name="name" type="text" autocomplete="name" aria-describedby="booking-name-error" aria-invalid="false" required>
+              <p class="field-error" id="booking-name-error" data-field-error="booking-name" aria-live="polite" aria-atomic="true" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="booking-email">Email address</label>
+              <input id="booking-email" name="email" type="email" autocomplete="email" aria-describedby="booking-email-error" aria-invalid="false" required>
+              <p class="field-error" id="booking-email-error" data-field-error="booking-email" aria-live="polite" aria-atomic="true" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="booking-phone">Phone number <span class="optional">(optional)</span></label>
+              <input id="booking-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="booking-actions">
+              <button class="button button--secondary" type="button" data-booking-back disabled>Back</button>
+              <button class="button" type="button" data-booking-next disabled>Review details</button>
+            </div>
+          </fieldset>
+
+          <fieldset data-booking-panel="3" hidden>
+            <legend tabindex="-1">Review your details</legend>
+            <div data-booking-review>
+              <dl class="booking-summary">
+                <div><dt>Activity or service</dt><dd data-summary-event></dd></div>
+                <div><dt>Next date and time</dt><dd data-summary-date></dd></div>
+                <div><dt>Location</dt><dd data-summary-location></dd></div>
+                <div><dt>Name</dt><dd data-summary-name></dd></div>
+                <div><dt>Email</dt><dd data-summary-email></dd></div>
+                <div data-summary-phone-row hidden><dt>Phone</dt><dd data-summary-phone></dd></div>
+              </dl>
+              <p class="form-note">Please review all details before confirming your place.</p>
+              <div class="booking-actions">
+                <button class="button button--secondary" type="button" data-booking-back disabled>Back</button>
+                <button class="button" type="submit" data-booking-submit disabled>Confirm selection</button>
+              </div>
+            </div>
+            <section class="booking-confirmation" data-booking-confirmation aria-labelledby="booking-confirmation-title" hidden>
+              <span class="booking-confirmation__icon" aria-hidden="true">✓</span>
+              <h2 id="booking-confirmation-title" tabindex="-1">Thank you, <span data-confirmation-name></span>.</h2>
+              <p>Your selection is confirmed.</p>
+              <dl class="booking-summary">
+                <div><dt>Activity or service</dt><dd data-confirmation-event></dd></div>
+                <div><dt>Date and time</dt><dd data-confirmation-date></dd></div>
+                <div><dt>Location</dt><dd data-confirmation-location></dd></div>
+              </dl>
+              <p class="booking-confirmation__reference">Reference code: <code data-booking-reference></code></p>
+              <p data-booking-confirmation-note>A member of the hub will confirm the final date, time and location with you.</p>
+              <button class="button" type="button" data-booking-restart>Make another booking</button>
+            </section>
+          </fieldset>
+          <p class="form-status" role="status" aria-live="polite" data-booking-status></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="../index.html"><span class="brand-name">Community <strong>Well-being Hub</strong></span></a>
+          <p>A welcoming place to find local support, activities and people near you.</p>
+        </div>
+        <div class="footer-links">
+          <div><h2>Explore</h2><a href="services.html">Our services</a><a href="events.html">Events &amp; activities</a><a href="news.html">Community stories</a></div>
+          <div><h2>Get support</h2><a href="contact.html">Contact the hub</a><a href="booking.html#booking-form">Book a place</a><a href="contact.html#urgent-help">Urgent support</a></div>
+          <div class="footer-contact"><h2>Visit the hub</h2><p>Monday–Saturday<br>9:00–17:00</p><p>Wroclaw, Poland<br>Sample details for this prototype</p></div>
+        </div>
+      </div>
+      <div class="container footer-bottom"><span>Community Well-being Hub · Website prototype</span><span>Sample information; please confirm details with the hub.</span></div>
+    </footer>
+    <script src="../scripts/site.js" defer></script>
+    <script src="../scripts/booking.js" defer></script>
+  </body>
+</html>

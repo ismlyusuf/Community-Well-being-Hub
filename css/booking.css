@@ -1,0 +1,189 @@
+.booking-layout {
+  max-width: 860px;
+  padding-bottom: 4.5rem;
+}
+
+.booking-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.booking-progress li {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.booking-progress li span {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-dark);
+}
+
+.booking-progress li[aria-current="step"] {
+  border-color: var(--color-brand);
+  background: var(--color-surface-soft);
+  color: var(--color-text);
+}
+
+.booking-progress li[aria-current="step"] span {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.booking-form {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.booking-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.booking-form legend {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  color: var(--color-brand-dark);
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.booking-form .form-field {
+  max-width: 38rem;
+}
+
+.booking-form .form-note {
+  max-width: 42rem;
+}
+
+.booking-form .field-error {
+  margin: 0.4rem 0 0;
+  color: #b42318;
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .booking-form .field-error {
+  color: #ff9b9b;
+}
+
+.booking-date {
+  margin-block: 0.8rem;
+  padding: 1rem;
+  border-radius: var(--radius-control);
+  background: var(--color-theme-nutrition);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.booking-summary {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.booking-summary > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.55fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.booking-summary dt {
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.booking-summary dd {
+  margin: 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.booking-confirmation {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-soft);
+  text-align: center;
+}
+
+.booking-confirmation__icon {
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  place-items: center;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.booking-confirmation h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.booking-confirmation__reference {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--color-brand);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.booking-confirmation__reference code {
+  font-size: 1.1em;
+  font-weight: 800;
+}
+
+@media (max-width: 560px) {
+  .booking-progress {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-progress li {
+    align-items: flex-start;
+    flex-direction: column;
+    font-size: 0.85rem;
+  }
+
+  .booking-summary > div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}

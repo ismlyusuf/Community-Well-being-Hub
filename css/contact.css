@@ -1,0 +1,118 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
+  align-items: start;
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.contact-panel,
+.contact-detail-card {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.contact-panel h2,
+.contact-detail-card h2 {
+  margin-bottom: 1.1rem;
+  font-size: 1.5rem;
+}
+
+.contact-form .form-note {
+  max-width: 38rem;
+}
+
+.contact-details {
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-detail-card:nth-child(1) {
+  background: var(--color-theme-family);
+}
+
+.contact-detail-card:nth-child(2) {
+  background: var(--color-theme-mental);
+}
+
+.contact-detail-card:nth-child(3) {
+  background: var(--color-theme-activity);
+}
+
+.contact-detail-card p:last-child {
+  margin-bottom: 0;
+}
+
+.contact-detail-card address {
+  color: var(--color-text);
+  font-style: normal;
+}
+
+.contact-urgent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-block: 0.5rem 4rem;
+  padding: clamp(1.4rem, 4vw, 2.5rem);
+}
+
+.contact-urgent h2 {
+  margin-bottom: 0.6rem;
+  color: #FFFFFF;
+}
+
+.contact-urgent p {
+  max-width: 46rem;
+  margin-bottom: 0;
+  color: #FFFFFF;
+}
+
+.contact-urgent .eyebrow {
+  margin-bottom: 0.5rem;
+  color: #FFFFFF;
+}
+
+.faq-section {
+  padding-bottom: 4.5rem;
+}
+
+.faq-section > h2 {
+  margin-bottom: 1.5rem;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faq-list details {
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.faq-list details[open] {
+  background: var(--color-surface-soft);
+}
+
+.faq-list details p {
+  margin-block: 0.5rem 0.7rem;
+}
+
+@media (max-width: 760px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-urgent {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

@@ -4,35 +4,45 @@ const events = [
     title: 'Chair yoga',
     weekday: 2,
     time: '10:00',
-    details: 'Free · Step-free'
+    category: 'physical-activity',
+    categoryLabel: 'Physical activity',
+    features: ['Free', 'Step-free', 'Hub Room 2']
   },
   {
     id: 'healthy-eating-with-diabetes',
     title: 'Healthy eating with diabetes',
     weekday: 2,
     time: '11:00',
-    details: 'Free · Online option'
+    category: 'nutrition',
+    categoryLabel: 'Food and nutrition',
+    features: ['Free', 'Online option']
   },
   {
     id: 'art-and-chat',
     title: 'Art and chat',
     weekday: 2,
     time: '18:00',
-    details: 'Free · Small group'
+    category: 'social-connection',
+    categoryLabel: 'Social connection',
+    features: ['Free', 'Small group']
   },
   {
     id: 'walking-group',
     title: 'Walking group',
     weekday: 4,
     time: '11:00',
-    details: 'Free · Outdoors'
+    category: 'physical-activity',
+    categoryLabel: 'Physical activity',
+    features: ['Free', 'Outdoors', 'Meet at hub entrance']
   },
   {
     id: 'managing-anxiety',
     title: 'Managing anxiety',
     weekday: 6,
     time: '',
-    details: 'For ages 8–12 and a parent'
+    category: 'family-support',
+    categoryLabel: 'Family support',
+    features: ['Free', 'Ages 8–12 + parent', 'Hub Room 2']
   }
 ];
 
@@ -42,7 +52,11 @@ const selectedDateHeading = document.querySelector('[data-selected-date]');
 const dayEventList = document.querySelector('[data-day-event-list]');
 const currentWeekList = document.querySelector('[data-week-events="current"]');
 const nextWeekList = document.querySelector('[data-week-events="next"]');
+const currentWeekCount = document.querySelector('[data-week-event-count="current"]');
+const nextWeekCount = document.querySelector('[data-week-event-count="next"]');
 const monthShiftButtons = document.querySelectorAll('[data-month-shift]');
+const eventViewButtons = document.querySelectorAll('[data-event-view-button]');
+const eventViewPanels = document.querySelectorAll('[data-event-view-panel]');
 
 if (
   !calendarCaption ||
@@ -51,7 +65,11 @@ if (
   !dayEventList ||
   !currentWeekList ||
   !nextWeekList ||
-  monthShiftButtons.length === 0
+  !currentWeekCount ||
+  !nextWeekCount ||
+  monthShiftButtons.length === 0 ||
+  eventViewButtons.length !== 2 ||
+  eventViewPanels.length !== 2
 ) {
   throw new Error('The events calendar is missing required page elements.');
 }
@@ -91,15 +109,28 @@ function getEventsForDate(date) {
 }
 
 function makeEventFacts(event) {
-  const facts = document.createElement('p');
+  const facts = document.createElement('ul');
+  facts.className = 'event-facts';
 
   if (event.time) {
+    const item = document.createElement('li');
+    item.className = 'event-fact event-fact--time';
+    const icon = document.createElement('span');
+    icon.className = 'event-clock';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '◷';
     const time = document.createElement('time');
     time.dateTime = event.time;
     time.textContent = event.time;
-    facts.append(time, document.createTextNode(` · ${event.details}`));
-  } else {
-    facts.textContent = event.details;
+    item.append(icon, time);
+    facts.append(item);
+  }
+
+  for (const feature of event.features) {
+    const item = document.createElement('li');
+    item.className = 'event-fact';
+    item.textContent = feature;
+    facts.append(item);
   }
 
   return facts;
@@ -115,31 +146,44 @@ function makeEventListItem(event, date, headingLevel, articleClass) {
     dateParagraph.className = 'event-date';
     const dateTime = document.createElement('time');
     dateTime.dateTime = toISODate(date);
-    dateTime.textContent = date.toLocaleDateString('en-GB', {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short'
-    });
+    const weekday = document.createElement('span');
+    weekday.className = 'event-date__weekday';
+    weekday.textContent = date.toLocaleDateString('en-GB', { weekday: 'short' });
+    const day = document.createElement('strong');
+    day.className = 'event-date__day';
+    day.textContent = String(date.getDate());
+    const month = document.createElement('span');
+    month.className = 'event-date__month';
+    month.textContent = date.toLocaleDateString('en-GB', { month: 'short' });
+    dateTime.append(weekday, day, month);
     dateParagraph.append(dateTime);
     article.append(dateParagraph);
   }
 
+  article.dataset.category = event.category;
   const details = document.createElement('div');
   if (headingLevel === 4) {
     details.className = 'event-details';
   }
 
+  const category = document.createElement('p');
+  category.className = 'event-category';
+  category.textContent = `${event.categoryLabel} · Every week`;
   const heading = document.createElement(`h${headingLevel}`);
   heading.textContent = event.title;
-  details.append(heading, makeEventFacts(event));
+  details.append(category, heading, makeEventFacts(event));
 
   const bookingLink = document.createElement('a');
   bookingLink.className = 'button';
   bookingLink.href = `booking.html?event=${encodeURIComponent(event.id)}`;
   bookingLink.textContent = 'Book a place';
-  details.append(bookingLink);
 
-  article.append(details);
+  if (headingLevel === 4) {
+    article.append(details, bookingLink);
+  } else {
+    details.append(bookingLink);
+    article.append(details);
+  }
   item.append(article);
   return item;
 }
@@ -233,7 +277,7 @@ function getMonday(date) {
   return addDays(date, -daysSinceMonday);
 }
 
-function renderWeek(list, weekStart, excludePastDays) {
+function renderWeek(list, countElement, weekStart, excludePastDays) {
   const entries = [];
 
   for (let dayOffset = 0; dayOffset < 7; dayOffset += 1) {
@@ -246,6 +290,8 @@ function renderWeek(list, weekStart, excludePastDays) {
       entries.push(makeEventListItem(event, date, 4, 'event-listing'));
     }
   }
+
+  countElement.textContent = `${entries.length} ${entries.length === 1 ? 'event' : 'events'}`;
 
   if (entries.length === 0) {
     const item = document.createElement('li');
@@ -261,8 +307,27 @@ function renderWeek(list, weekStart, excludePastDays) {
 
 function renderUpcomingEvents() {
   const thisWeekStart = getMonday(today);
-  renderWeek(currentWeekList, thisWeekStart, true);
-  renderWeek(nextWeekList, addDays(thisWeekStart, 7), false);
+  renderWeek(currentWeekList, currentWeekCount, thisWeekStart, true);
+  renderWeek(nextWeekList, nextWeekCount, addDays(thisWeekStart, 7), false);
+}
+
+function setEventView(view) {
+  if (view !== 'list' && view !== 'calendar') {
+    throw new Error(`Unknown events view: ${view}`);
+  }
+
+  for (const button of eventViewButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.eventViewButton === view));
+  }
+
+  for (const panel of eventViewPanels) {
+    panel.hidden = panel.dataset.eventViewPanel !== view;
+  }
+}
+
+for (const button of eventViewButtons) {
+  button.addEventListener('click', () => setEventView(button.dataset.eventViewButton));
+  button.disabled = false;
 }
 
 for (const button of monthShiftButtons) {
@@ -282,8 +347,10 @@ for (const button of monthShiftButtons) {
     renderCalendar();
     renderSelectedDay();
   });
+  button.disabled = false;
 }
 
+setEventView('list');
 renderCalendar();
 renderSelectedDay();
 renderUpcomingEvents();

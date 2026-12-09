@@ -3,88 +3,153 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Explore local well-being services and support at the Community Well-being Hub.">
-    <title>Services | The Community Well-being Hub</title>
+    <meta name="description" content="Search local well-being services, groups and one-to-one support at the Community Well-being Hub.">
+    <title>Services | Community Well-being Hub</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/services.css">
   </head>
   <body>
-    <header>
-      <a href="../index.html" aria-label="The Community Well-being Hub home">LOGO</a>
-      <nav aria-label="Main navigation">
-        <a href="../index.html">Home</a>
-        <a href="services.html" aria-current="page">Services</a>
-        <a href="events.html">Events</a>
-        <a href="news.html">News</a>
-        <a href="contact.html">Contact</a>
-        <a href="about.html">About</a>
-        <a href="pages/booking.html">Book a place</a>
-      </nav>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <main>
-      <h1>Services</h1>
-      <section aria-label="Available services">
-        <article>
-          <h2>Mental health</h2>
-          <p>Counselling, peer groups</p>
-          <a href="contact.html?service=mental-health">Learn more</a>
-        </article>
+    <site-header></site-header>
 
-        <article>
-          <h2>Family support</h2>
-          <p>Parent and child groups</p>
-          <a href="contact.html?service=family-support">Learn more</a>
-        </article>
+    <aside class="notice-bar">
+      <span>Need urgent help?</span>
+      <span><a href="tel:112">Call 112</a> for emergency services or <a href="contact.html#urgent-help">find local support</a>.</span>
+    </aside>
 
-        <article>
-          <h2>Physical activity</h2>
-          <p>Chair yoga, walking</p>
-          <a href="contact.html?service=physical-activity">Learn more</a>
-        </article>
+    <main id="main">
+      <section class="page-intro container" aria-labelledby="page-title">
+        <p class="eyebrow">Support that meets you where you are</p>
+        <h1 id="page-title">Our services</h1>
+        <p>Explore friendly, practical support for different parts of everyday wellbeing. Most activities are free; any costs are shown on the service card.</p>
+      </section>
 
-        <article>
-          <h2>Nutrition</h2>
-          <p>Diabetes, healthy eating</p>
-          <a href="contact.html?service=nutrition">Learn more</a>
-        </article>
+      <section class="services-section container" aria-labelledby="services-heading">
+        <h2 id="services-heading">Find a service</h2>
+        <div class="service-search">
+          <label for="service-search">Search services</label>
+          <input id="service-search" type="search" placeholder="Try “family”, “online” or “walking”" autocomplete="off" disabled>
+        </div>
+        <div class="service-filters" role="group" aria-label="Filter services">
+          <button type="button" data-service-filter="all" aria-pressed="true" disabled>All</button>
+          <button type="button" data-service-filter="free" aria-pressed="false" disabled>Free</button>
+          <button type="button" data-service-filter="online" aria-pressed="false" disabled>Online</button>
+          <button type="button" data-service-filter="one-to-one" aria-pressed="false" disabled>1-to-1</button>
+          <button type="button" data-service-filter="group" aria-pressed="false" disabled>Group</button>
+        </div>
+        <p class="service-result-count" data-service-result-count aria-live="polite" aria-atomic="true">9 services shown</p>
 
-        <article>
-          <h2>Young people</h2>
-          <p>Art, chat, study support</p>
-          <a href="contact.html?service=young-people">Learn more</a>
-        </article>
+        <div class="service-grid" data-service-list>
+          <a class="service-card service-card--mental" href="booking.html?service=mental-health" id="mental-health" data-service-card data-service-tags="free group" aria-haspopup="dialog">
+            <p class="service-category">Talk &amp; connect</p>
+            <h3>Mental wellbeing groups</h3>
+            <p class="service-description">Friendly peer groups and guided conversations to help you feel heard and connected.</p>
+            <ul class="service-facts"><li>Free</li><li>Group</li><li>In person</li></ul>
+            <span class="text-link service-card__action">View details and book <span aria-hidden="true">→</span></span>
+          </a>
 
-        <article>
-          <h2>Older people</h2>
-          <p>Social and digital skills</p>
-          <a href="contact.html?service=older-people">Learn more</a>
-        </article>
+          <a class="service-card service-card--family" href="booking.html?service=family-support" id="family-support" data-service-card data-service-tags="free group" aria-haspopup="dialog">
+            <p class="service-category">Here for families</p>
+            <h3>Family support</h3>
+            <p class="service-description">Parent and child groups, practical guidance and a listening ear for carers.</p>
+            <ul class="service-facts"><li>Free</li><li>Group</li><li>In person</li></ul>
+            <span class="text-link service-card__action">View details and book <span aria-hidden="true">→</span></span>
+          </a>
 
-        <article>
-          <h2>Sleep and stress management</h2>
-          <p>Relaxation, mindfulness</p>
-          <a href="contact.html?service=sleep-and-stress">Learn more</a>
-        </article>
+          <a class="service-card service-card--activity" href="booking.html?service=physical-activity" id="physical-activity" data-service-card data-service-tags="free group" aria-haspopup="dialog">
+            <p class="service-category">Move your way</p>
+            <h3>Gentle movement</h3>
+            <p class="service-description">Chair yoga, relaxed walking and activities designed for different abilities.</p>
+            <ul class="service-facts"><li>Free</li><li>Group</li><li>In person</li></ul>
+            <span class="text-link service-card__action">View details and book <span aria-hidden="true">→</span></span>
+          </a>
 
-        <article>
-          <h2>Smoking and addiction support</h2>
-          <p>Quit smoking, healthy habits</p>
-          <a href="contact.html?service=smoking-and-addiction">Learn more</a>
-        </article>
+          <a class="service-card service-card--nutrition" href="booking.html?service=nutrition" id="nutrition" data-service-card data-service-tags="free online one-to-one" aria-haspopup="dialog">
+            <p class="service-category">Everyday wellbeing</p>
+            <h3>Food and nutrition</h3>
+            <p class="service-description">Simple, practical conversations about healthy habits, meal planning and food choices.</p>
+            <ul class="service-facts"><li>Free</li><li>Online or 1-to-1</li></ul>
+            <span class="text-link service-card__action">View details and book <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="service-card service-card--activity" href="booking.html?service=young-people" id="young-people" data-service-card data-service-tags="free group" aria-haspopup="dialog">
+            <p class="service-category">A place to belong</p>
+            <h3>Young people</h3>
+            <p class="service-description">Creative sessions, informal chat and study support in a welcoming space.</p>
+            <ul class="service-facts"><li>Free</li><li>Group</li><li>In person</li></ul>
+            <span class="text-link service-card__action">View details and book <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="service-card service-card--mental" href="booking.html?service=older-people" id="older-people" data-service-card data-service-tags="free one-to-one" aria-haspopup="dialog">
+            <p class="service-category">Stay connected</p>
+            <h3>Older people's support</h3>
+            <p class="service-description">Social connection and patient, one-to-one help with everyday digital skills.</p>
+            <ul class="service-facts"><li>Free</li><li>1-to-1</li><li>In person</li></ul>
+            <span class="text-link service-card__action">View details and book <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="service-card service-card--family" href="booking.html?service=sleep-and-stress" id="sleep-and-stress" data-service-card data-service-tags="free online group" aria-haspopup="dialog">
+            <p class="service-category">Pause and reset</p>
+            <h3>Sleep and stress</h3>
+            <p class="service-description">Relaxation and mindfulness sessions with practical ideas to try at home.</p>
+            <ul class="service-facts"><li>Free</li><li>Online</li><li>Group</li></ul>
+            <span class="text-link service-card__action">View details and book <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="service-card service-card--nutrition" href="booking.html?service=smoking-support" id="smoking-support" data-service-card data-service-tags="free online one-to-one" aria-haspopup="dialog">
+            <p class="service-category">Small steps forward</p>
+            <h3>Smoking and habit support</h3>
+            <p class="service-description">Confidential conversations and signposting for people working towards a change.</p>
+            <ul class="service-facts"><li>Free</li><li>Online or 1-to-1</li></ul>
+            <span class="text-link service-card__action">View details and book <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="service-card service-card--mental" href="booking.html?service=one-to-one-counselling" id="one-to-one-counselling" data-service-card data-service-tags="one-to-one" aria-haspopup="dialog">
+            <p class="service-category">Individual support</p>
+            <h3>One-to-one counselling</h3>
+            <p class="service-description">Short-term listening support. A contribution may apply; ask us about available options.</p>
+            <ul class="service-facts"><li>1-to-1</li><li>In person</li><li>Cost to confirm</li></ul>
+            <span class="text-link service-card__action">View details and book <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <p class="no-services" data-no-services hidden>No services match that search. Try another word or choose “All”.</p>
       </section>
     </main>
 
-    <footer>
-      <p><strong>The Community Well-being Hub</strong></p>
-
-      <section aria-labelledby="urgent-help-heading">
-        <h2 id="urgent-help-heading">Urgent help</h2>
-        <a href="contact.html#urgent-help">Contact us</a>
-      </section>
-
-      <nav aria-label="Footer links">
-        <a href="contact.html#privacy">Privacy</a>
-        <a href="contact.html#feedback">Give us feedback</a>
-        <a href="contact.html#credits">Photo credits</a>
-      </nav>
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="../index.html"><span class="brand-name">Community <strong>Well-being Hub</strong></span></a>
+          <p>A welcoming place to find local support, activities and people near you.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h2>Explore</h2>
+            <a href="services.html">Our services</a>
+            <a href="events.html">Events &amp; activities</a>
+            <a href="news.html">Community stories</a>
+          </div>
+          <div>
+            <h2>Get support</h2>
+            <a href="contact.html">Contact the hub</a>
+            <a href="booking.html#booking-form">Book a place</a>
+            <a href="contact.html#urgent-help">Urgent support</a>
+          </div>
+          <div class="footer-contact">
+            <h2>Visit the hub</h2>
+            <p>Monday–Saturday<br>9:00–17:00</p>
+            <p>Wroclaw, Poland<br>Sample details for this prototype</p>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>Community Well-being Hub · Website prototype</span>
+        <span>Sample information; please confirm details with the hub.</span>
+      </div>
     </footer>
+    <script src="../scripts/site.js" defer></script>
+    <script src="../scripts/services-search.js" defer></script>
+    <script src="../scripts/service-dialog.js" defer></script>
   </body>
 </html>

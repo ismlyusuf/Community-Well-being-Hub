@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Contact the Community Well-being Hub, find opening hours and read answers to common questions.">
+    <title>Contact | Community Well-being Hub</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/contact.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <site-header></site-header>
+
+    <aside class="notice-bar">
+      <span>Need urgent help?</span>
+      <span><a href="tel:112">Call 112</a> for emergency services or <a href="contact.html#urgent-help">find local support</a>.</span>
+    </aside>
+
+    <main id="main">
+      <section class="page-intro container" aria-labelledby="page-title">
+        <p class="eyebrow">We are here to listen</p>
+        <h1 id="page-title">Contact the hub</h1>
+        <p>Ask a question, tell us what support you are looking for, or find out how to visit.</p>
+      </section>
+
+      <div class="contact-layout container">
+        <section class="contact-panel" aria-labelledby="contact-form-heading">
+          <h2 id="contact-form-heading">Send us a message</h2>
+          <form class="contact-form" id="contact-form" action="contact.html" method="post" data-demo-form>
+            <div class="form-field">
+              <label for="contact-name">Your name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Email address</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-topic">What would you like to ask about?</label>
+              <select id="contact-topic" name="topic">
+                <option value="general">General question</option>
+                <option value="mental-health">Mental wellbeing</option>
+                <option value="family-support">Family support</option>
+                <option value="physical-activity">Physical activity</option>
+                <option value="nutrition">Food and nutrition</option>
+                <option value="young-people">Young people</option>
+                <option value="older-people">Older people's support</option>
+                <option value="sleep-and-stress">Sleep and stress</option>
+                <option value="smoking-support">Smoking and habit support</option>
+                <option value="counselling">One-to-one counselling</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="contact-message">Your message</label>
+              <textarea id="contact-message" name="message" rows="6" required></textarea>
+            </div>
+            <p class="form-note">Please do not include sensitive medical details.</p>
+            <button class="button" type="submit" disabled>Send message</button>
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          </form>
+        </section>
+
+        <aside class="contact-details" aria-label="Visit or contact the hub">
+          <section class="contact-detail-card">
+            <h2>Call us</h2>
+            <p>Call our team during opening hours for help and enquiries.</p>
+            <p><strong>+48 000 000 000</strong></p>
+          </section>
+          <section class="contact-detail-card">
+            <h2>Visit us</h2>
+            <address>Community Well-being Hub<br>Example Street 10<br>Wroclaw, Poland</address>
+          </section>
+          <section class="contact-detail-card">
+            <h2>Opening hours</h2>
+            <p>Monday–Saturday<br>9:00–17:00<br>Sunday: closed</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="urgent-help contact-urgent container" id="urgent-help" aria-labelledby="urgent-help-heading">
+        <div>
+          <p class="eyebrow">Need help right now?</p>
+          <h2 id="urgent-help-heading">If someone is in immediate danger</h2>
+          <p>This community hub is not an emergency service. Call <strong>112</strong> in an emergency.</p>
+        </div>
+        <a class="button button--light" href="tel:112">Call 112</a>
+      </section>
+
+      <section class="faq-section container" aria-labelledby="faq-heading">
+        <p class="eyebrow">A few helpful answers</p>
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Do I need to be referred to use a service?</summary>
+            <p>Most activities can be explored directly. Contact the hub to check whether a particular service has any eligibility requirements.</p>
+          </details>
+          <details>
+            <summary>Are the services free?</summary>
+            <p>Many group activities are free. Any contribution or cost should be confirmed with the hub before you book.</p>
+          </details>
+          <details>
+            <summary>How do I book an activity?</summary>
+            <p>Use the <a href="booking.html#booking-form">booking form</a> to choose an activity or service.</p>
+          </details>
+          <details>
+            <summary>Can you make an adjustment for access needs?</summary>
+            <p>Let the hub know what would help when you contact us. We will discuss options, such as step-free access or a quieter space.</p>
+          </details>
+          <details>
+            <summary>Can I cancel or change a booking?</summary>
+            <p>Contact the hub as soon as possible. The exact cancellation arrangements depend on the activity and should be confirmed directly.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="../index.html"><span class="brand-name">Community <strong>Well-being Hub</strong></span></a>
+          <p>A welcoming place to find local support, activities and people near you.</p>
+        </div>
+        <div class="footer-links">
+          <div><h2>Explore</h2><a href="services.html">Our services</a><a href="events.html">Events &amp; activities</a><a href="news.html">Community stories</a></div>
+          <div><h2>Get support</h2><a href="contact.html">Contact the hub</a><a href="booking.html#booking-form">Book a place</a><a href="#urgent-help">Urgent support</a></div>
+          <div class="footer-contact"><h2>Visit the hub</h2><p>Monday–Saturday<br>9:00–17:00</p><p>Wroclaw, Poland<br>Sample details for this prototype</p></div>
+        </div>
+      </div>
+      <div class="container footer-bottom"><span>Community Well-being Hub · Website prototype</span><span>Sample information; please confirm details with the hub.</span></div>
+    </footer>
+    <script src="../scripts/site.js" defer></script>
+  </body>
+</html>
