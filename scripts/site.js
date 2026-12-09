@@ -47,9 +47,8 @@ class SiteHeader extends HTMLElement {
             ${navLink('about', 'About')}
           </div>
           <div class="header-tools">
-            <div class="text-size-controls" role="group" aria-label="Text size">
-              <button type="button" data-text-size="aa" aria-label="Standard text size" aria-pressed="true">AA</button>
-              <button type="button" data-text-size="aaa" aria-label="Larger text and spacing" aria-pressed="false">AAA</button>
+            <div class="text-size-controls">
+              <button type="button" data-text-size-toggle aria-label="Increase text size">A+</button>
             </div>
             <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
             <span class="language-badge" aria-hidden="true">EN</span>
@@ -140,11 +139,17 @@ if (menuToggle && siteNavigation) {
   });
 }
 
-for (const button of document.querySelectorAll('.text-size-controls button[data-text-size]')) {
+for (const button of document.querySelectorAll('[data-text-size-toggle]')) {
   button.addEventListener('click', () => {
-    document.documentElement.dataset.textSize = button.dataset.textSize;
-    for (const sizeButton of document.querySelectorAll('.text-size-controls button[data-text-size]')) {
-      sizeButton.setAttribute('aria-pressed', String(sizeButton === button));
+    const isLarger = document.documentElement.dataset.textSize === 'aaa';
+    if (isLarger) {
+      delete document.documentElement.dataset.textSize;
+      button.textContent = 'A+';
+      button.setAttribute('aria-label', 'Increase text size');
+    } else {
+      document.documentElement.dataset.textSize = 'aaa';
+      button.textContent = 'A-';
+      button.setAttribute('aria-label', 'Restore standard text size');
     }
   });
 }

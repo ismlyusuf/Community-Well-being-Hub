@@ -441,10 +441,6 @@ main > h1 {
   }
 }
 
-html[data-text-size="aa"] {
-  font-size: 100%;
-}
-
 html[data-text-size="aaa"] {
   font-size: 130%;
 }
@@ -631,13 +627,9 @@ html[data-theme="dark"] .brand-mark {
   padding-inline: 0.45rem;
   border: 0;
   border-radius: 0.45rem;
-  background: transparent;
+  background: var(--color-brand-soft);
   color: var(--color-brand-dark);
   font-weight: 700;
-}
-
-.site-header .text-size-controls button[aria-pressed="true"] {
-  background: var(--color-brand-soft);
 }
 
 .site-header .header-tools .theme-toggle,
