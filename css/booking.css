@@ -171,14 +171,14 @@ html[data-theme="dark"] .booking-form .field-error {
   font-weight: 800;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .booking-progress {
     grid-template-columns: 1fr;
   }
 
   .booking-progress li {
-    align-items: flex-start;
-    flex-direction: column;
+    align-items: center;
+    flex-direction: row;
     font-size: 0.85rem;
   }
 

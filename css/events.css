@@ -394,7 +394,7 @@ html[data-theme="dark"] .event-fact {
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 760px) {
   .events-heading-row,
   .event-calendar,
   .upcoming-events {
