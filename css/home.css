@@ -182,7 +182,9 @@
 }
 
 .action-card__icon svg,
-.service-card__icon svg {
+.action-card__icon img,
+.service-card__icon svg,
+.service-card__icon img {
   display: block;
   width: 1.65rem;
   height: 1.65rem;
@@ -240,6 +242,14 @@
 }
 
 html[data-theme="dark"] .action-card__arrow img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .action-card__icon img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .service-card__icon img {
   filter: brightness(0) invert(1);
 }
 

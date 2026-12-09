@@ -47,12 +47,12 @@ class SiteHeader extends HTMLElement {
             ${navLink('about', 'About')}
           </div>
           <div class="header-tools">
-            <div class="text-size-controls" role="group" aria-label="WCAG size profiles. AA is the default; AAA increases text size and spacing.">
-              <button type="button" data-text-size="aa" aria-label="AA profile: standard 100 percent text size and targets at least 44 by 44 CSS pixels" aria-pressed="true">AA</button>
-              <button type="button" data-text-size="aaa" aria-label="AAA profile: 130 percent text size, wider line spacing, and targets at least 44 by 44 CSS pixels" aria-pressed="false">AAA</button>
+            <div class="text-size-controls" role="group" aria-label="Text size">
+              <button type="button" data-text-size="aa" aria-label="Standard text size" aria-pressed="true">AA</button>
+              <button type="button" data-text-size="aaa" aria-label="Larger text and spacing" aria-pressed="false">AAA</button>
             </div>
             <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
-            <span class="language-badge" aria-label="Page language: English">EN</span>
+            <span class="language-badge" aria-hidden="true">EN</span>
             <a class="urgent-menu-link" href="${routes.contact}#urgent-help">Urgent help</a>
             <a class="button button--small button--nav" href="${routes.booking}#booking-form">Book a place</a>
           </div>

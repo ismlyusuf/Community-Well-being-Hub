@@ -13,7 +13,7 @@
 
     <site-header></site-header>
 
-    <aside class="notice-bar">
+    <aside class="notice-bar" aria-label="Emergency support">
       <span>Need urgent help?</span>
       <span><a href="tel:112">Call 112</a> for emergency services or <a href="pages/contact.html#urgent-help">find local support</a>.</span>
     </aside>
@@ -43,10 +43,7 @@
           <div class="action-grid">
             <a class="action-card" href="pages/booking.html">
               <span class="action-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3.5" y="5" width="17" height="16" rx="2"></rect>
-                  <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h3M8 17h3"></path>
-                </svg>
+                <img src="assets/icons/calendar-icon.png" alt="" width="26" height="26">
               </span>
               <span class="action-card__copy">
                 <h3>I want to book</h3>
@@ -56,9 +53,7 @@
             </a>
             <a class="action-card action-card--support" href="pages/services.html">
               <span class="action-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20.2 8.8c0 4.1-8.2 10-8.2 10s-8.2-5.9-8.2-10A4.3 4.3 0 0 1 12 6.4a4.3 4.3 0 0 1 8.2 2.4Z"></path>
-                </svg>
+                <img src="assets/icons/heart-icon.png" alt="" width="26" height="26">
               </span>
               <span class="action-card__copy">
                 <h3>I need support</h3>
@@ -68,10 +63,7 @@
             </a>
             <a class="action-card action-card--events" href="pages/events.html">
               <span class="action-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="9" cy="8" r="3"></circle>
-                  <path d="M3.5 19c.6-3 2.4-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 11a3 3 0 1 0 0-6M16 14.5c2.5 0 4 1.4 4.5 4.5"></path>
-                </svg>
+                <img src="assets/icons/users-icon.png" alt="" width="26" height="26">
               </span>
               <span class="action-card__copy">
                 <h3>I’d like to join in</h3>
@@ -81,10 +73,7 @@
             </a>
             <a class="action-card action-card--contact" href="pages/contact.html">
               <span class="action-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 5.5h16v11H9l-5 3v-14Z"></path>
-                  <path d="M8 10h8M8 13h5"></path>
-                </svg>
+                <img src="assets/icons/chat-icon.png" alt="" width="26" height="26">
               </span>
               <span class="action-card__copy">
                 <h3>I want to talk</h3>
@@ -133,7 +122,7 @@
                   <li>Free</li>
                   <li>Step-free</li>
                 </ul>
-                <a class="button button--small event-card__book" href="pages/booking.html?event=chair-yoga">Book a place</a>
+                <a class="button button--small event-card__book" href="pages/booking.html?event=chair-yoga" aria-label="Book a place for Chair yoga">Book a place</a>
               </div>
             </article>
             <article class="event-card" data-home-event data-weekday="4" data-event-time="11:00" data-event-tags="outdoors">
@@ -151,7 +140,7 @@
                   <li>Free</li>
                   <li>Outdoors</li>
                 </ul>
-                <a class="button button--small event-card__book" href="pages/booking.html?event=walking-group">Book a place</a>
+                <a class="button button--small event-card__book" href="pages/booking.html?event=walking-group" aria-label="Book a place for Neighbourhood walk">Book a place</a>
               </div>
             </article>
             <article class="event-card" data-home-event data-weekday="6" data-event-time="" data-event-tags="youth">
@@ -168,7 +157,7 @@
                   <li>Time to confirm</li>
                   <li>For ages 8–12 and a parent</li>
                 </ul>
-                <a class="button button--small event-card__book" href="pages/booking.html?event=managing-anxiety">Book a place</a>
+                <a class="button button--small event-card__book" href="pages/booking.html?event=managing-anxiety" aria-label="Book a place for Managing anxiety">Book a place</a>
               </div>
             </article>
             <article class="event-card" data-home-event data-weekday="2" data-event-time="11:00" data-event-tags="online">
@@ -186,7 +175,7 @@
                   <li>Free</li>
                   <li>Online option</li>
                 </ul>
-                <a class="button button--small event-card__book" href="pages/booking.html?event=healthy-eating-with-diabetes">Book a place</a>
+                <a class="button button--small event-card__book" href="pages/booking.html?event=healthy-eating-with-diabetes" aria-label="Book a place for Healthy eating with diabetes">Book a place</a>
               </div>
             </article>
           </div>
@@ -204,52 +193,41 @@
             <a class="text-link section-heading__link" href="pages/services.html">All services</a>
           </div>
           <div class="service-grid">
-            <a class="service-card" href="pages/services.html?service=mental-health#mental-health" data-service-group="mental" aria-haspopup="dialog">
+            <a class="service-card" href="pages/services.html?service=mental-health#mental-health" data-service-group="mental" aria-haspopup="dialog" aria-labelledby="home-service-mental-title home-service-mental-action">
               <span class="service-card__icon service-card__icon--mental-wellbeing" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="8.5"></circle>
-                  <path d="M8.5 14.5s1.2 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"></path>
-                </svg>
+                <img src="assets/icons/smile-icon.png" alt="" width="26" height="26">
               </span>
               <span class="service-card__tag">Talk &amp; connect</span>
-              <h3>Mental wellbeing</h3>
+              <h3 id="home-service-mental-title">Mental wellbeing</h3>
               <p class="service-description">Friendly spaces to talk, find peer support and take care of your mental health.</p>
-              <span class="service-card__link">Explore options <span aria-hidden="true">→</span></span>
+              <span class="service-card__link" id="home-service-mental-action">Explore options <span aria-hidden="true">→</span></span>
             </a>
-            <a class="service-card" href="pages/services.html?service=physical-activity#physical-activity" data-service-group="activity" aria-haspopup="dialog">
+            <a class="service-card" href="pages/services.html?service=physical-activity#physical-activity" data-service-group="activity" aria-haspopup="dialog" aria-labelledby="home-service-activity-title home-service-activity-action">
               <span class="service-card__icon service-card__icon--physical-activity" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="14" cy="4.5" r="2"></circle>
-                  <path d="m12 8-3 4 3 2 1.5 6M12 8l4 2 2 3M9 12l-4 1M14 14l4-1"></path>
-                </svg>
+                <img src="assets/icons/running-person-icon.png" alt="" width="26" height="26">
               </span>
               <span class="service-card__tag">Move your way</span>
-              <h3>Physical activity</h3>
+              <h3 id="home-service-activity-title">Physical activity</h3>
               <p class="service-description">Gentle movement, walking groups and activities for every ability.</p>
-              <span class="service-card__link">Explore options <span aria-hidden="true">→</span></span>
+              <span class="service-card__link" id="home-service-activity-action">Explore options <span aria-hidden="true">→</span></span>
             </a>
-            <a class="service-card" href="pages/services.html?service=family-support#family-support" data-service-group="family" aria-haspopup="dialog">
+            <a class="service-card" href="pages/services.html?service=family-support#family-support" data-service-group="family" aria-haspopup="dialog" aria-labelledby="home-service-family-title home-service-family-action">
               <span class="service-card__icon service-card__icon--family-support" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m3 11 9-7 9 7M5.5 9.5V20h13V9.5M9 20v-6h6v6"></path>
-                </svg>
+                <img src="assets/icons/house-icon.png" alt="" width="26" height="26">
               </span>
               <span class="service-card__tag">Here for families</span>
-              <h3>Family support</h3>
+              <h3 id="home-service-family-title">Family support</h3>
               <p class="service-description">Practical guidance and a listening ear for families and carers.</p>
-              <span class="service-card__link">Explore options <span aria-hidden="true">→</span></span>
+              <span class="service-card__link" id="home-service-family-action">Explore options <span aria-hidden="true">→</span></span>
             </a>
-            <a class="service-card" href="pages/services.html?service=nutrition#nutrition" data-service-group="nutrition" aria-haspopup="dialog">
+            <a class="service-card" href="pages/services.html?service=nutrition#nutrition" data-service-group="nutrition" aria-haspopup="dialog" aria-labelledby="home-service-nutrition-title home-service-nutrition-action">
               <span class="service-card__icon service-card__icon--nutrition" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 7c-5-3-8 1-8 6s3 8 7 8c1 0 1-.7 2-.7s1 .7 2 .7c4 0 7-3 7-8s-3-9-10-6Z"></path>
-                  <path d="M12 7c0-2 1-4 4-5"></path>
-                </svg>
+                <img src="assets/icons/apple-icon.png" alt="" width="26" height="26">
               </span>
               <span class="service-card__tag">Everyday wellbeing</span>
-              <h3>Food &amp; nutrition</h3>
+              <h3 id="home-service-nutrition-title">Food &amp; nutrition</h3>
               <p class="service-description">Simple, helpful advice to support healthy habits and feeling your best.</p>
-              <span class="service-card__link">Explore options <span aria-hidden="true">→</span></span>
+              <span class="service-card__link" id="home-service-nutrition-action">Explore options <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>

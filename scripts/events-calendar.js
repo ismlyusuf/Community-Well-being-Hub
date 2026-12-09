@@ -177,6 +177,7 @@ function makeEventListItem(event, date, headingLevel, articleClass) {
   bookingLink.className = 'button';
   bookingLink.href = `booking.html?event=${encodeURIComponent(event.id)}`;
   bookingLink.textContent = 'Book a place';
+  bookingLink.setAttribute('aria-label', `Book a place for ${event.title}`);
 
   if (headingLevel === 4) {
     article.append(details, bookingLink);
@@ -216,6 +217,7 @@ function renderCalendar() {
         button.className = 'calendar-day';
         button.type = 'button';
         button.textContent = String(dayNumber);
+        button.dataset.calendarDate = toISODate(date);
         const eventCountLabel = dayEvents.length === 1 ? '1 event' : `${dayEvents.length} events`;
         button.setAttribute('aria-label', `${formatLongDate(date)}, ${eventCountLabel}`);
         button.setAttribute('aria-pressed', String(isSameDate(date, selectedDate)));
@@ -232,6 +234,13 @@ function renderCalendar() {
           selectedDate = date;
           renderCalendar();
           renderSelectedDay();
+          const selectedDayButton = calendarBody.querySelector(
+            `[data-calendar-date="${toISODate(date)}"]`
+          );
+          if (!selectedDayButton) {
+            throw new Error('The selected calendar date is missing after rendering.');
+          }
+          selectedDayButton.focus();
         });
 
         cell.append(button);
