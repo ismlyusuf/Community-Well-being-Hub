@@ -23,8 +23,16 @@ class SiteHeader extends HTMLElement {
       about: `${pages}about.html`,
       booking: `${pages}booking.html`,
     };
+    const navIcons = {
+      home: 'house-icon.png',
+      services: 'heart-handshake.png',
+      events: 'event-calendar-icon.png',
+      news: 'news-and-stories-icon.png',
+      contact: 'phone-icon.png',
+      about: 'info-circle-line-icon.png',
+    };
     const navLink = (page, label) =>
-      `<a href="${routes[page]}"${currentPage === page ? ' aria-current="page"' : ''}>${label}</a>`;
+      `<a href="${routes[page]}"${currentPage === page ? ' aria-current="page"' : ''}><img class="primary-nav__icon" src="${root}assets/icons/${navIcons[page]}" alt="" aria-hidden="true"><span>${label}</span></a>`;
 
     const template = document.createElement('template');
     template.innerHTML = `

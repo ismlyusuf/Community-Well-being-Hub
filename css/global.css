@@ -609,7 +609,19 @@ html[data-theme="dark"] .brand-mark {
 }
 
 .site-header .primary-nav a {
+  gap: 0.4rem;
   padding-inline: 0.65rem;
+}
+
+.primary-nav__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+html[data-theme="dark"] .primary-nav__icon {
+  filter: brightness(0) invert(1);
 }
 
 .text-size-controls {
