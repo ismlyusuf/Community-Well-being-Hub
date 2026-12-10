@@ -102,6 +102,30 @@ if (urgentHelpNotice) {
   });
 }
 
+const bookingBackLink = document.querySelector('[data-booking-return]');
+if (bookingBackLink) {
+  const currentUrl = new URL(window.location.href);
+  const siteRootPath = currentUrl.pathname.replace(/pages\/booking\.html$/i, '');
+  const previousUrl = document.referrer ? new URL(document.referrer) : null;
+  const hasInternalPreviousPage =
+    previousUrl &&
+    previousUrl.protocol === currentUrl.protocol &&
+    previousUrl.host === currentUrl.host &&
+    previousUrl.pathname.startsWith(siteRootPath) &&
+    previousUrl.pathname !== currentUrl.pathname;
+
+  if (hasInternalPreviousPage) {
+    bookingBackLink.href = previousUrl.href;
+  }
+
+  bookingBackLink.addEventListener('click', (event) => {
+    if (window.history.length > 1) {
+      event.preventDefault();
+      window.history.back();
+    }
+  });
+}
+
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const siteNavigation = document.querySelector('#site-navigation');
 
