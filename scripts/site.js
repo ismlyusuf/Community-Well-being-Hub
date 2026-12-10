@@ -1,5 +1,13 @@
 const sitePages = new Set(['home', 'services', 'events', 'news', 'contact', 'about', 'booking']);
-document.documentElement.dataset.textSize = 'aa';
+const rootElement = document.documentElement;
+const isTextSizeLarge = localStorage.getItem('cwh-text-size') === 'large';
+rootElement.dataset.textSize = isTextSizeLarge ? 'aaa' : 'aa';
+
+if (localStorage.getItem('cwh-theme') === 'dark') {
+  rootElement.dataset.theme = 'dark';
+} else {
+  delete rootElement.dataset.theme;
+}
 
 class SiteHeader extends HTMLElement {
   connectedCallback() {
@@ -166,14 +174,20 @@ if (menuToggle && siteNavigation) {
 }
 
 for (const button of document.querySelectorAll('[data-text-size-toggle]')) {
+  const isLarger = rootElement.dataset.textSize === 'aaa';
+  button.textContent = isLarger ? 'A-' : 'A+';
+  button.setAttribute('aria-label', isLarger ? 'Restore standard text size' : 'Increase text size');
+
   button.addEventListener('click', () => {
-    const isLarger = document.documentElement.dataset.textSize === 'aaa';
+    const isLarger = rootElement.dataset.textSize === 'aaa';
     if (isLarger) {
-      delete document.documentElement.dataset.textSize;
+      rootElement.dataset.textSize = 'aa';
+      localStorage.setItem('cwh-text-size', 'standard');
       button.textContent = 'A+';
       button.setAttribute('aria-label', 'Increase text size');
     } else {
-      document.documentElement.dataset.textSize = 'aaa';
+      rootElement.dataset.textSize = 'aaa';
+      localStorage.setItem('cwh-text-size', 'large');
       button.textContent = 'A-';
       button.setAttribute('aria-label', 'Restore standard text size');
     }
@@ -181,12 +195,17 @@ for (const button of document.querySelectorAll('[data-text-size-toggle]')) {
 }
 
 for (const button of document.querySelectorAll('[data-theme-toggle]')) {
+  const isDark = rootElement.dataset.theme === 'dark';
+  button.setAttribute('aria-pressed', String(isDark));
+
   button.addEventListener('click', () => {
-    const isDark = document.documentElement.dataset.theme === 'dark';
+    const isDark = rootElement.dataset.theme === 'dark';
     if (isDark) {
-      delete document.documentElement.dataset.theme;
+      delete rootElement.dataset.theme;
+      localStorage.setItem('cwh-theme', 'light');
     } else {
-      document.documentElement.dataset.theme = 'dark';
+      rootElement.dataset.theme = 'dark';
+      localStorage.setItem('cwh-theme', 'dark');
     }
     button.setAttribute('aria-pressed', String(!isDark));
   });
