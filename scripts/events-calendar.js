@@ -103,6 +103,10 @@ function formatLongDate(date) {
 }
 
 function getEventsForDate(date) {
+  if (date < today) {
+    return [];
+  }
+
   return events
     .filter((event) => event.weekday === date.getDay())
     .sort((first, second) => (first.time || '99:99').localeCompare(second.time || '99:99'));
@@ -271,7 +275,11 @@ function renderSelectedDay() {
   if (dayEvents.length === 0) {
     const item = document.createElement('li');
     const message = document.createElement('p');
-    message.textContent = 'No events scheduled for this day.';
+    const hasPastRecurringEvents = selectedDate < today &&
+      events.some((event) => event.weekday === selectedDate.getDay());
+    message.textContent = hasPastRecurringEvents
+      ? 'Events scheduled for this day have already taken place.'
+      : 'No events scheduled for this day.';
     item.append(message);
     dayEventList.replaceChildren(item);
     return;
