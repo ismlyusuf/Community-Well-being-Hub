@@ -54,6 +54,14 @@
   description.className = 'service-dialog__description';
   description.id = 'service-dialog-description';
 
+  const moreDetails = document.createElement('div');
+  moreDetails.className = 'service-dialog__more';
+  const moreDetailsHeading = document.createElement('h3');
+  moreDetailsHeading.textContent = 'What to expect';
+  const moreDetailsText = document.createElement('p');
+  moreDetails.append(moreDetailsHeading, moreDetailsText);
+  moreDetails.hidden = true;
+
   const facts = document.createElement('ul');
   facts.className = 'service-dialog__facts';
 
@@ -73,7 +81,7 @@
   browseLink.textContent = 'Browse all services';
 
   actions.append(bookLink, browseLink);
-  content.append(closeButton, category, title, description, facts, serviceList, actions);
+  content.append(closeButton, category, title, description, moreDetails, facts, serviceList, actions);
   dialog.append(content);
   document.body.append(dialog);
 
@@ -101,6 +109,8 @@
     category.textContent = getText(card, '.service-category');
     title.textContent = getText(card, 'h3');
     description.textContent = getText(card, '.service-description');
+    moreDetailsText.textContent = getText(card, '[data-service-details]');
+    moreDetails.hidden = false;
     facts.replaceChildren();
 
     const cardFacts = card.querySelector('.service-facts');
@@ -149,6 +159,7 @@
     category.textContent = getText(card, '.service-card__tag');
     title.textContent = getText(card, 'h3');
     description.textContent = getText(card, '.service-description');
+    moreDetails.hidden = true;
     facts.replaceChildren();
     facts.hidden = true;
     serviceList.replaceChildren(...groupOptions.map(makeGroupOption));
