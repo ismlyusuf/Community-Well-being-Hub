@@ -151,12 +151,14 @@ button {
 }
 
 .notice-bar {
+  position: relative;
   display: flex;
   width: 100%;
   justify-content: space-between;
   gap: 1rem;
   padding-block: 0.55rem;
   padding-inline: max(1.25rem, calc((100% - 1160px) / 2));
+  padding-right: 3.5rem;
   background: var(--color-urgent);
   color: var(--color-on-urgent);
   font-size: 0.9rem;
@@ -165,6 +167,33 @@ button {
 .notice-bar a {
   color: var(--color-on-urgent);
   font-weight: 700;
+}
+
+.notice-bar[hidden] {
+  display: none;
+}
+
+.notice-bar__dismiss {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.notice-bar__dismiss:hover {
+  background: transparent;
+  opacity: 0.8;
 }
 
 .site-header {
@@ -429,6 +458,7 @@ main > h1 {
     align-items: center;
     font-size: 0.8rem;
     padding-inline: 0.75rem;
+    padding-right: 3rem;
   }
 }
 
@@ -1097,6 +1127,7 @@ button:disabled {
 
   .notice-bar {
     padding-inline: 0.75rem;
+    padding-right: 3rem;
     font-size: 0.9rem;
   }
 

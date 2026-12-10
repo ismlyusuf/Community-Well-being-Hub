@@ -76,6 +76,24 @@ if (!customElements.get('site-header')) {
 
 document.documentElement.classList.add('js-ready');
 
+const urgentHelpNotice = document.querySelector('.notice-bar');
+if (urgentHelpNotice) {
+  const dismissButton = urgentHelpNotice.querySelector('.notice-bar__dismiss');
+  if (!dismissButton) {
+    throw new Error('The urgent help notice is missing its dismiss button.');
+  }
+
+  const urgentHelpDismissedKey = 'urgent-help-notice-dismissed';
+  if (sessionStorage.getItem(urgentHelpDismissedKey) === 'true') {
+    urgentHelpNotice.hidden = true;
+  }
+
+  dismissButton.addEventListener('click', () => {
+    sessionStorage.setItem(urgentHelpDismissedKey, 'true');
+    urgentHelpNotice.hidden = true;
+  });
+}
+
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const siteNavigation = document.querySelector('#site-navigation');
 
