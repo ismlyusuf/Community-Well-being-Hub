@@ -179,7 +179,7 @@ function makeEventListItem(event, date, headingLevel, articleClass) {
 
   const bookingLink = document.createElement('a');
   bookingLink.className = 'button';
-  bookingLink.href = `booking.html?event=${encodeURIComponent(event.id)}`;
+  bookingLink.href = `booking.html?event=${encodeURIComponent(event.id)}&date=${encodeURIComponent(toISODate(date))}`;
   bookingLink.textContent = 'Book a place';
   bookingLink.setAttribute('aria-label', `Book a place for ${event.title}`);
 

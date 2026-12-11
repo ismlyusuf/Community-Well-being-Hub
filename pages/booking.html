@@ -63,13 +63,21 @@
               <p class="field-error" id="event-choice-error" data-field-error="event-choice" aria-live="polite" aria-atomic="true" hidden></p>
             </div>
             <p class="booking-date" data-next-event-date aria-live="polite">Choose an activity or service to see booking details.</p>
-            <p class="form-note">Service dates and locations must be arranged with the hub.</p>
+            <p class="form-note" data-service-date-note>Service dates and locations must be arranged with the hub.</p>
             <button class="button" type="button" data-booking-next disabled>Continue</button>
           </fieldset>
 
           <fieldset data-booking-panel="2" hidden>
             <legend tabindex="-1">Your details</legend>
             <p>Enter the details you would like to use for this booking.</p>
+            <div class="booking-selection" role="group" aria-labelledby="booking-selection-heading">
+              <div class="booking-selection__copy">
+                <h3 id="booking-selection-heading">Your selection</h3>
+                <p class="booking-selection__name" data-booking-selection-name></p>
+                <p class="booking-selection__details" data-booking-selection-details></p>
+              </div>
+              <button class="button button--secondary" type="button" data-booking-change>Change</button>
+            </div>
             <div class="form-field">
               <label for="booking-name">Full name</label>
               <input id="booking-name" name="name" type="text" autocomplete="name" aria-describedby="booking-name-error" aria-invalid="false" required>
@@ -95,7 +103,7 @@
             <div data-booking-review>
               <dl class="booking-summary">
                 <div><dt>Activity or service</dt><dd data-summary-event></dd></div>
-                <div><dt>Next date and time</dt><dd data-summary-date></dd></div>
+                <div><dt>Date and time</dt><dd data-summary-date></dd></div>
                 <div><dt>Location</dt><dd data-summary-location></dd></div>
                 <div><dt>Name</dt><dd data-summary-name></dd></div>
                 <div><dt>Email</dt><dd data-summary-email></dd></div>

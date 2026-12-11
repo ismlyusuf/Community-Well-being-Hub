@@ -251,7 +251,7 @@ for (const form of document.querySelectorAll('[data-demo-form]')) {
       return;
     }
 
-    status.textContent = 'Thank you — your message is ready to send.';
+    status.textContent = 'Thank you — your message has been sent.';
   });
 }
 

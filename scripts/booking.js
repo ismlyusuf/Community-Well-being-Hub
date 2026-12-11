@@ -3,6 +3,10 @@ const bookingPanels = [...document.querySelectorAll('[data-booking-panel]')];
 const bookingMarkers = [...document.querySelectorAll('[data-booking-marker]')];
 const eventChoice = document.querySelector('#event-choice');
 const nextEventDate = document.querySelector('[data-next-event-date]');
+const serviceDateNote = document.querySelector('[data-service-date-note]');
+const bookingSelectionName = document.querySelector('[data-booking-selection-name]');
+const bookingSelectionDetails = document.querySelector('[data-booking-selection-details]');
+const bookingChange = document.querySelector('[data-booking-change]');
 const bookingName = document.querySelector('#booking-name');
 const bookingEmail = document.querySelector('#booking-email');
 const bookingPhone = document.querySelector('#booking-phone');
@@ -32,6 +36,10 @@ if (
   bookingMarkers.length !== 3 ||
   !eventChoice ||
   !nextEventDate ||
+  !serviceDateNote ||
+  !bookingSelectionName ||
+  !bookingSelectionDetails ||
+  !bookingChange ||
   !bookingName ||
   !bookingEmail ||
   !bookingPhone ||
@@ -55,6 +63,7 @@ if (
 }
 
 let currentStep = 1;
+let selectedEventDate = null;
 bookingForm.noValidate = true;
 bookingSubmit.disabled = false;
 
@@ -62,9 +71,46 @@ function getSelectedEvent() {
   return eventChoice.options[eventChoice.selectedIndex];
 }
 
+function parseLocalDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) {
+    return null;
+  }
+
+  const [, yearText, monthText, dayText] = match;
+  const year = Number(yearText);
+  const month = Number(monthText);
+  const day = Number(dayText);
+  const date = new Date(year, month - 1, day);
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+
+  return date;
+}
+
+function formatSessionDate(option, date) {
+  const dateLabel = date.toLocaleDateString('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+  const timeLabel = option.dataset.time ? ` at ${option.dataset.time}` : '';
+  return `${dateLabel}${timeLabel}`;
+}
+
 function getNextEventDate(option) {
   if (option.dataset.bookingType === 'service') {
     return 'Date and time to be arranged with the hub';
+  }
+
+  if (selectedEventDate) {
+    return formatSessionDate(option, selectedEventDate);
   }
 
   const weekday = Number(option.dataset.weekday);
@@ -80,19 +126,13 @@ function getNextEventDate(option) {
     }
   }
 
-  const dateLabel = date.toLocaleDateString('en-GB', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  });
-  const timeLabel = option.dataset.time ? ` at ${option.dataset.time}` : '';
-  return `${dateLabel}${timeLabel}`;
+  return formatSessionDate(option, date);
 }
 
 function updateEventPreview() {
   const option = getSelectedEvent();
   const hasSelection = Boolean(option && option.value);
+  serviceDateNote.hidden = !hasSelection || option.dataset.bookingType !== 'service';
 
   if (!hasSelection) {
     nextEventDate.textContent = 'Choose an activity or service to see booking details.';
@@ -104,7 +144,8 @@ function updateEventPreview() {
     return;
   }
 
-  nextEventDate.textContent = `Next session: ${getNextEventDate(option)} · ${option.dataset.location}`;
+  const sessionLabel = selectedEventDate ? 'Selected session' : 'Next session';
+  nextEventDate.textContent = `${sessionLabel}: ${getNextEventDate(option)} · ${option.dataset.location}`;
 }
 
 function updateSummary() {
@@ -128,8 +169,24 @@ function updateSummary() {
   summaryPhoneRow.hidden = !summaryPhone.textContent;
 }
 
+function updateBookingSelection() {
+  const option = getSelectedEvent();
+  if (!option || !option.value) {
+    throw new Error('A booking selection is required before showing the details step.');
+  }
+
+  bookingSelectionName.textContent = option.textContent.split(' · ')[0];
+  bookingSelectionDetails.textContent = option.dataset.bookingType === 'service'
+    ? 'Date and location to be arranged with the hub'
+    : `${getNextEventDate(option)} · ${option.dataset.location}`;
+}
+
 function setStep(step) {
   currentStep = step;
+  if (step === 2) {
+    updateBookingSelection();
+  }
+
   for (const panel of bookingPanels) {
     panel.hidden = Number(panel.dataset.bookingPanel) !== step;
   }
@@ -229,7 +286,12 @@ for (const button of document.querySelectorAll('[data-booking-back]')) {
   button.disabled = false;
 }
 
+bookingChange.addEventListener('click', () => setStep(1));
+bookingChange.disabled = false;
+
 eventChoice.addEventListener('change', () => {
+  selectedEventDate = null;
+  bookingStatus.textContent = '';
   updateEventPreview();
   refreshFieldError(eventChoice);
 });
@@ -238,6 +300,7 @@ bookingEmail.addEventListener('input', () => refreshFieldError(bookingEmail));
 bookingRestart.addEventListener('click', () => {
   bookingForm.reset();
   eventChoice.value = '';
+  selectedEventDate = null;
   bookingConfirmation.hidden = true;
   bookingReview.hidden = false;
   bookingStatus.textContent = '';
@@ -271,11 +334,30 @@ bookingForm.addEventListener('submit', (event) => {
   bookingConfirmationHeading.focus();
 });
 
-const requestedEvent = new URLSearchParams(window.location.search).get('event');
-if (requestedEvent && [...eventChoice.options].some((option) => option.value === requestedEvent)) {
+const searchParams = new URLSearchParams(window.location.search);
+const requestedEvent = searchParams.get('event');
+const requestedEventOption = [...eventChoice.options].find((option) => option.value === requestedEvent);
+if (requestedEvent && requestedEventOption) {
   eventChoice.value = requestedEvent;
+  const requestedDateValue = searchParams.get('date');
+  if (requestedDateValue) {
+    const requestedDate = parseLocalDate(requestedDateValue);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (!requestedDate) {
+      bookingStatus.textContent = 'The selected event date is invalid. Showing the next session instead.';
+    } else if (
+      requestedDate < today ||
+      requestedDate.getDay() !== Number(requestedEventOption.dataset.weekday)
+    ) {
+      bookingStatus.textContent = 'The selected date is no longer available for this event. Showing the next session instead.';
+    } else {
+      selectedEventDate = requestedDate;
+    }
+  }
 }
-const requestedService = new URLSearchParams(window.location.search).get('service');
+const requestedService = searchParams.get('service');
 if (!requestedEvent && requestedService) {
   const serviceOption = [...eventChoice.options].find((option) => option.dataset.serviceId === requestedService);
   if (serviceOption) {
