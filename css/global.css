@@ -774,6 +774,11 @@ html:not(.js-ready) .theme-toggle {
   color: var(--color-brand-dark);
 }
 
+.rotate-90 {
+  display: inline-block;
+  transform: rotate(90deg);
+}
+
 .service-dialog {
   width: min(42rem, calc(100% - 2rem));
   max-height: min(85vh, 48rem);

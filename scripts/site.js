@@ -262,3 +262,16 @@ if (contactTopic) {
     contactTopic.value = requestedTopic;
   }
 }
+
+const contactHint = document.querySelector('[data-contact-hint]');
+const contactLayout = document.querySelector('.contact-layout');
+if (contactHint && contactLayout && 'IntersectionObserver' in window) {
+  const contactHintObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      contactHint.hidden = true;
+    } else if (entry.boundingClientRect.top > 0) {
+      contactHint.hidden = false;
+    }
+  });
+  contactHintObserver.observe(contactLayout);
+}

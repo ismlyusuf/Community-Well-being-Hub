@@ -107,6 +107,65 @@
   padding-bottom: 2.5rem;
 }
 
+.contact-navigation-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 0.35rem solid var(--color-brand);
+  border-radius: var(--radius-control);
+  background: var(--color-highlight);
+  color: var(--color-text);
+}
+
+.contact-navigation-hint p {
+  flex: 1 1 20rem;
+  margin: 0;
+}
+
+.contact-navigation-hint .button {
+  flex: 0 0 auto;
+}
+
+.contact-navigation-hint .action-card__arrow {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 0;
+  border-radius: 0;
+  background-color: currentColor;
+  color: inherit;
+  font-size: inherit;
+  vertical-align: -0.1em;
+  -webkit-mask-image: url("../assets/icons/arrow-right.svg");
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-image: url("../assets/icons/arrow-right.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.contact-navigation-hint .action-card__arrow img {
+  display: none;
+}
+
+.contact-navigation-hint[hidden] {
+  display: none;
+}
+
+.contact-navigation-hint strong {
+  margin-right: 0.25rem;
+}
+
+#contact-form-heading {
+  scroll-margin-top: 1.5rem;
+}
+
 .faq-section > h2 {
   margin-bottom: 1.5rem;
 }
