@@ -314,6 +314,17 @@ button {
   color: var(--color-text);
 }
 
+.buttons-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 250px;
+}
+
+.buttons-stack .button{
+  text-align: center;
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;
