@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
   align-items: start;
-  gap: 1.5rem;
+  gap: 1.75rem;
   padding-bottom: 3rem;
 }
 
@@ -16,10 +16,21 @@
   box-shadow: var(--shadow-card);
 }
 
+.contact-panel {
+  border: 2px solid var(--color-brand);
+  border-top-width: 0.4rem;
+  background: var(--color-surface-soft);
+}
+
 .contact-panel h2,
 .contact-detail-card h2 {
   margin-bottom: 1.1rem;
   font-size: 1.5rem;
+}
+
+.contact-panel h2,
+.contact-details__heading {
+  color: var(--color-brand-dark);
 }
 
 .contact-form .form-note {
@@ -31,16 +42,29 @@
   gap: 1rem;
 }
 
-.contact-detail-card:nth-child(1) {
+.contact-details__heading {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.contact-details .contact-detail-card:nth-of-type(1) {
   background: var(--color-theme-family);
 }
 
-.contact-detail-card:nth-child(2) {
+.contact-details .contact-detail-card:nth-of-type(2) {
   background: var(--color-theme-mental);
 }
 
-.contact-detail-card:nth-child(3) {
+.contact-details .contact-detail-card:nth-of-type(3) {
   background: var(--color-theme-activity);
+}
+
+.contact-detail-card {
+  border-left: 0.35rem solid var(--color-brand-dark);
+}
+
+.contact-detail-card strong {
+  font-size: 1.2rem;
 }
 
 .contact-detail-card p:last-child {
@@ -49,6 +73,8 @@
 
 .contact-detail-card address {
   color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.7;
   font-style: normal;
 }
 
@@ -78,7 +104,7 @@
 }
 
 .faq-section {
-  padding-bottom: 4.5rem;
+  padding-bottom: 2.5rem;
 }
 
 .faq-section > h2 {
