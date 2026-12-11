@@ -221,14 +221,17 @@ for (const button of document.querySelectorAll('[data-text-size-toggle]')) {
 for (const button of document.querySelectorAll('[data-theme-toggle]')) {
   const isDark = rootElement.dataset.theme === 'dark';
   button.setAttribute('aria-pressed', String(isDark));
+  button.textContent = isDark ? 'Light mode' : 'Dark mode';
 
   button.addEventListener('click', () => {
     const isDark = rootElement.dataset.theme === 'dark';
     if (isDark) {
       delete rootElement.dataset.theme;
+      button.textContent = 'Dark mode';
       localStorage.setItem('cwh-theme', 'light');
     } else {
       rootElement.dataset.theme = 'dark';
+      button.textContent = 'Light mode';
       localStorage.setItem('cwh-theme', 'dark');
     }
     button.setAttribute('aria-pressed', String(!isDark));
