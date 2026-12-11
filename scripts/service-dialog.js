@@ -49,6 +49,7 @@
 
   const title = document.createElement('h2');
   title.id = 'service-dialog-title';
+  title.textContent = 'Service details';
 
   const description = document.createElement('p');
   description.className = 'service-dialog__description';
